@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  color: #e2e8f0;
+  background-color: #050508;
+  /* Ambient nebula — fixed so it doesn't scroll away */
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% -5%, rgba(99, 102, 241, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(139, 92, 246, 0.07), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 50% 110%, rgba(14, 165, 233, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+}
+
+/* Slim dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+@keyframes orb-pulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0;   }
+}
+
+@keyframes orb-shimmer {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 0.55; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.orb-breathe  { animation: orb-breathe 4s ease-in-out infinite; }
+.orb-shimmer  { animation: orb-shimmer 5s ease-in-out infinite; }
+.orb-pulse    { animation: orb-pulse ease-out infinite; }
+.fade-up      { animation: fade-up 0.6s ease both; }
+
+/* ---- Wrapped story animations ---- */
+
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.55) translateY(14px); }
+  70%  { transform: scale(1.06) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(34px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes drift-bg {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50%      { opacity: 0.9;  transform: scale(1.15); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes wrapped-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.pop-in   { animation: pop-in 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+.rise-in  { animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.grow-x   { animation: grow-x 1s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
+.grow-y   { animation: grow-y 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: bottom; }
+.drift-bg { background-size: 220% 220%; animation: drift-bg 14s ease-in-out infinite; }
+.twinkle  { animation: twinkle 2.6s ease-in-out infinite; }
+.float-y  { animation: float-y 5.5s ease-in-out infinite; }
+.spin-slow{ animation: spin-slow 24s linear infinite; }
